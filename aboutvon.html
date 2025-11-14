@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About Me</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="side-shadow side-left"></div>
+<div class="side-shadow side-right"></div>
+
+<nav>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="aboutvon.html" class="active">About Me</a></li>
+    <li><a href="skillsvon.html">Skills</a></li>
+    <li><a href="contactvon.html">Contacts</a></li>
+  </ul>
+</nav>
+
+<div class="box">
+  <h1>About Me</h1>
+
+  <p>Name: Von Anthony O. Victoria</p>
+  <p>Age: 19</p>
+  <p>Birthdate: January 17, 2007</p>
+  <p>Languages: English, Tagalog, Bisaya</p>
+  <p>Traits: Handsome, Smart, Creative</p>
+
+  <button class="photos-btn" onclick="openPhotos()">View Photos</button>
+</div>
+
+<!-- POPUP -->
+<div id="photo-popup">
+  <div class="popup-box">
+    <h2>Photos</h2>
+
+    <div class="photo-grid">
+      <img src="VonPic1.jpg">
+      <img src="VonPic2.jpg">
+      <img src="VonPic3.jpg">
+      <img src="VonPic4.jpg">
+      <img src="VonPetPic.jpg">
+    </div>
+
+    <button class="close-popup" onclick="closePhotos()">Close</button>
+  </div>
+</div>
+
+<script>
+function openPhotos() {
+  document.getElementById("photo-popup").style.display = "flex";
+}
+function closePhotos() {
+  document.getElementById("photo-popup").style.display = "none";
+}
+</script>
+
+</body>
+</html>

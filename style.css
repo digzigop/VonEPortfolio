@@ -1,0 +1,273 @@
+/* =============== GLOBAL STYLE =============== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Anton', sans-serif;
+  color: white;
+  background: #000;
+  background-image: url("VonWebsiteBG.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =============== SIDE ANIMATED SHADOWS / EMBERS =============== */
+.side-shadow {
+  position: fixed;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.side-left, .side-right {
+  background: radial-gradient(circle, rgba(0,0,0,0.8), transparent 70%);
+}
+
+.side-left::after, .side-right::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.6) 1px, transparent 2px);
+  background-size: 8px 8px;
+  animation: embers 6s linear infinite;
+}
+
+.side-left { left: 0; }
+.side-right { right: 0; }
+
+@keyframes embers {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 100%; }
+}
+
+/* =============== NAVIGATION BAR =============== */
+nav {
+  text-align: center;
+  padding: 25px 0;
+  position: relative;
+  z-index: 10;
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav ul li {
+  display: inline-block;
+  margin: 0 25px;
+}
+
+nav ul li a {
+  color: white;
+  font-size: 24px;
+  text-decoration: none;
+  letter-spacing: 3px;
+  transition: 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: #ff4d4d;
+  text-shadow: 0 0 10px #ff4d4d;
+}
+
+/* =============== HOME PAGE PROFILE =============== */
+.profile-circle {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  margin: 80px auto 20px auto;
+  background-size: cover;
+  background-position: center;
+  border: 5px solid white;
+  box-shadow: 0 0 25px white, 0 0 50px rgba(255,255,255,0.4);
+  transition: transform 0.3s;
+}
+
+.home-text {
+  text-align: center;
+  font-size: 26px;
+  margin-top: 15px;
+  letter-spacing: 2px;
+  text-shadow: 0px 0px 8px black;
+}
+
+/* =============== SEMI-TRANSPARENT CONTENT BOXES =============== */
+.box, .skills-box {
+  width: 600px;
+  max-width: 90%;
+  padding: 25px;
+  background: rgba(20,20,20,0.7);
+  margin: 50px auto;
+  border-radius: 12px;
+  text-align: left;
+  backdrop-filter: blur(5px);
+}
+
+.box p,
+.skills-box li {
+  font-size: 26px;
+  margin: 12px 0;
+}
+
+/* =============== VIEW PHOTOS BUTTON =============== */
+.photos-btn {
+  margin-top: 15px;
+  padding: 12px 25px;
+  background: transparent;
+  border: 3px solid white;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.3s;
+  letter-spacing: 2px;
+}
+
+.photos-btn:hover {
+  background: white;
+  color: black;
+  transform: scale(1.05);
+}
+
+/* =============== POPUP PHOTO UI =============== */
+#photo-popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.popup-box {
+  width: 600px;
+  max-width: 90%;
+  background: rgba(40,40,40,0.95);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.photo-grid img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.close-popup {
+  background: red;
+  padding: 10px 25px;
+  font-size: 20px;
+  border: none;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+/* =============== CONTACTS =============== */
+.contact-row {
+  margin-top: 60px;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-btn {
+  padding: 15px 30px;
+  font-size: 24px;
+  border: 3px solid white;
+  color: white;
+  text-decoration: none;
+  background: transparent;
+  transition: 0.3s;
+  position: relative;
+}
+
+.contact-btn:hover {
+  background: white;
+  color: black;
+  transform: scale(1.1);
+}
+
+/* Hover Profile Preview */
+.preview-img {
+  position: absolute;
+  bottom: -170px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 140px;
+  border-radius: 50%; /* make it circular */
+  opacity: 0;
+  transition: 0.4s;
+  pointer-events: none;
+  box-shadow: 0 0 20px rgba(255,255,255,0.5);
+}
+
+.preview-img.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-10px);
+}
+
+/* =============== MOBILE RESPONSIVE =============== */
+@media (max-width: 600px) {
+
+  nav ul li {
+    display: block;
+    margin: 12px 0;
+  }
+
+  nav ul li a {
+    font-size: 28px;
+  }
+
+  .profile-circle {
+    width: 240px;
+    height: 240px;
+  }
+
+  .home-text {
+    font-size: 22px;
+  }
+
+  .contact-row {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .contact-btn {
+    font-size: 28px;
+    padding: 18px 40px;
+  }
+
+  .preview-img {
+    width: 160px;
+    height: 160px;
+  }
+}
